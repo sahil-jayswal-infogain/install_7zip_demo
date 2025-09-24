@@ -1,0 +1,32 @@
+---
+- name: installation
+  hosts: all
+  gather_facts: no
+  tasks:
+
+    - name: Clean unwanted files
+      win_file:
+        state: absent
+        path: C:\Automation
+
+    - name: Create directory structure
+      win_file:
+        path: C:\Automation
+        state: directory
+
+    - name: copy exe
+      win_copy:
+           dest: C:\Automation\7zip.exe
+           src: tmp/7zip.exe		 
+           remote_src: no
+  
+    - name: Execute a command in the remote shell,
+      win_command: 7zip.exe /S
+      args:
+        chdir: C:\Automation\
+ 
+
+    - name: Clean unwanted files
+      win_file:
+        state: absent
+        path: C:\Automation
